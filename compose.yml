@@ -1,0 +1,44 @@
+services:
+  receipt-demo-api:
+    image: receipt-demo-api:0.1
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://receipt_demo:${RECEIPT_DB_PASSWORD}@receipt-demo-db:5432/receipt_demo"
+      RECEIPT_API_KEY: "${RECEIPT_API_KEY}"
+    networks:
+      - n8n-network
+      - receipt-db-network
+    depends_on:
+      receipt-demo-db:
+        condition: service_healthy
+
+  receipt-demo-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: receipt_demo
+      POSTGRES_USER: receipt_demo
+      POSTGRES_PASSWORD: "${RECEIPT_DB_PASSWORD}"
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=15"]
+    mem_limit: 512m
+    volumes:
+      - receipt-demo-db-data:/var/lib/postgresql/data
+      - ./database/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    networks:
+      - receipt-db-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U receipt_demo -d receipt_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  n8n-network:
+    external: true
+    name: "${N8N_NETWORK:-receipt-demo-n8n}"
+  receipt-db-network:
+    internal: true
+
+volumes:
+  receipt-demo-db-data:

@@ -1,0 +1,11 @@
+.venv/
+.git/
+**/__pycache__/
+**/.pytest_cache/
+**/.env*
+**/*.log
+**/*.jpg
+**/*.jpeg
+**/*.png
+**/*.pdf
+examples/

@@ -1,0 +1,15 @@
+{
+  "document_type": "receipt",
+  "supplier": "Demo Hardware Store",
+  "date": "2026-12-30",
+  "document_number": "DEMO-001",
+  "currency": "EUR",
+  "net": 20.00,
+  "vat": 3.80,
+  "gross": 23.80,
+  "items": [
+    {"name": "Demo screws", "article_number": "DEMO-001", "quantity": 2, "unit": "STK", "unit_price": 5.95, "line_total": 11.90},
+    {"name": "Demo tape", "article_number": "DEMO-002", "quantity": 1, "unit": "STK", "unit_price": 11.90, "line_total": 11.90}
+  ],
+  "review_flags": []
+}
